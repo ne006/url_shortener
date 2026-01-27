@@ -5,6 +5,7 @@ import (
   "gorm.io/gorm"
 	"gorm.io/gorm/logger"
 	"os"
+	"fmt"
 )
 
 var db *gorm.DB
@@ -23,7 +24,7 @@ func DB() *gorm.DB {
 		})
 		
 		if err != nil {
-			panic("failed to connect database")
+			panic(fmt.Sprintf("failed to connect database: %v", err))
 		}
 	}
 
